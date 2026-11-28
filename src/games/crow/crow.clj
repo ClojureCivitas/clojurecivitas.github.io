@@ -9,7 +9,7 @@
                            :type        :post
                            :category    :clay
                            :tags        [:clojure :clay :scittle :interactive :community]
-                           :search      false}}
+                           :image       "crow.png"}}
    :kindly/options {:static true}})
 
 ;; This village began as the closing slide of my talk,
