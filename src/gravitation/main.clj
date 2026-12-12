@@ -126,7 +126,7 @@
  [:div
   [:textarea#code.form-control.font-monospace
    {:rows 10
-    :style {:width "100%"}}
+    :style {:width "100%" :font-size "0.8rem"}}
 "(def earth-canvas (js/document.getElementById \"earth-canvas\"))
 (def earth-view {:context (.getContext earth-canvas \"2d\")
                  :width (.-width earth-canvas)
