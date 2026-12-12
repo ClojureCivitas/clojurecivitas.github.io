@@ -115,8 +115,8 @@
   [position]
   (let [earth-object (sub position earth-pos)
         moon-object (sub position moon-pos)]
-    (and (<= (mag earth-object) earth-radius)
-         (<= (mag moon-object) moon-radius))))
+    (or (<= (mag earth-object) earth-radius)
+        (<= (mag moon-object) moon-radius))))
 
 (defn circle
   "Determine coordinates of circle and draw it using the context"

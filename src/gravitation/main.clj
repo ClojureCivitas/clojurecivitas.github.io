@@ -203,19 +203,19 @@
                    :width (.-width artemis-canvas)
                    :height (.-height artemis-canvas)
                    :center (mult (add earth-pos moon-pos) 0.5)
-                   :scale (/ (.-width artemis-canvas) earth-moon 1.1)})
+                   :scale (/ (.-width artemis-canvas) earth-moon 2.0)})
 (def artemis-earth (+ earth-radius 400e+3))
-(def artemis-angle (to-radians 0))
-(def artemis-speed (* 1.4 (orbital-speed artemis-earth)))
+(def artemis-angle (to-radians -35))
+(def artemis-speed (* 1.40087 (orbital-speed artemis-earth)))
 (def artemis (atom {:position (vec3 (- (* (sin artemis-angle) artemis-earth) earth-barycentre)
-                                    (* (cos artemis-angle) artemis-earth)
+                                    (- (* (cos artemis-angle) artemis-earth))
                                     0)
                     :speed (vec3 (* (cos artemis-angle) artemis-speed)
-                                 (- (* (sin artemis-angle) artemis-speed))
+                                 (* (sin artemis-angle) artemis-speed)
                                  0)}))
 
 (defn update! []
-  (let [dt 60.0
+  (let [dt (/ 1000000.0 (mag (:speed @artemis)))
         position (:position @artemis)]
     (when (visible? position)
       (circle artemis-view position 54.5 \"red\"))
@@ -225,9 +225,9 @@
 
 (clear! artemis-view)
 (circle artemis-view earth-pos earth-radius \"blue\")
+(circle artemis-view moon-pos moon-radius \"grey\")
 
-(update!)
-@artemis"]
+(update!)"]
   [:canvas#artemis-canvas.mt-2
    {:width 640
     :height 400
