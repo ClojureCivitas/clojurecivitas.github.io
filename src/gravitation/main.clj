@@ -215,7 +215,7 @@
                                  0)}))
 
 (defn update! []
-  (let [dt 10.0
+  (let [dt 60.0
         position (:position @artemis)]
     (when (visible? position)
       (circle artemis-view position 54.5 \"red\"))
