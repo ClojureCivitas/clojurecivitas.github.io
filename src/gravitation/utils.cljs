@@ -11,7 +11,7 @@
 (defn sub
   ([u] (mapv - u))
   ([u v] (mapv - u v)))
-(defn mag [v] (sqrt (reduce + (map * v v))))
+(defn mag [v] (sqrt (reduce + (map sqr v))))
 (defn mult [v s] (map #(* % s) v))
 (defn normalize [v] (mult v (/ 1 (mag v))))
 (defn cross [[ux uy uz] [vx vy vz]]
@@ -104,15 +104,29 @@
 (defn visible?
   "Check visible of space object"
   [position]
-  (let [earth-object (sub position earth-pos)]
-    (or (pos? (earth-object 2)) (> (+ (sqr (earth-object 0)) (sqr (earth-object 1))) (sqr earth-radius)))))
+  (let [earth-object (sub position earth-pos)
+        moon-object (sub position moon-pos)]
+    (or (pos? (earth-object 2))
+        (and (> (+ (sqr (earth-object 0)) (sqr (earth-object 1))) (sqr earth-radius))
+             (> (+ (sqr (moon-object 0)) (sqr (moon-object 1))) (sqr moon-radius))))))
+
+(defn landed?
+  "Check whether spacecraft is landed/crashed"
+  [position]
+  (let [earth-object (sub position earth-pos)
+        moon-object (sub position moon-pos)]
+    (and (> (mag earth-object) earth-radius)
+         (> (mag moon-object) moon-radius))))
 
 (defn circle
   "Determine coordinates of circle and draw it using the context"
   [{:keys [context width height center scale]} pos radius color]
   (let [[x y _] (add (mult (sub pos center) scale) (vec3 (/ width 2) (/ height 2) 0))
-        r       (max (* radius scale) 1)]
-    (.beginPath context)
-    (.arc context x y r 0 (* 2 PI))
+        r       (* radius scale)]
     (set! (.-fillStyle context) color)
-    (.fill context)))
+    (if (>= r 1.0)
+      (do
+        (.beginPath context)
+        (.arc context x y r 0 (* 2 PI))
+        (.fill context))
+      (.fillRect context x y 1 1))))

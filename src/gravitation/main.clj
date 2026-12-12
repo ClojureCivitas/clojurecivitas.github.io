@@ -129,7 +129,7 @@
    {:rows 10
     :style {:width "100%" :font-size "0.8rem"}}
 "(def earth-canvas (js/document.getElementById \"earth-canvas\"))
-(def earth-view {:context (.getContext earth-canvas \"2d\")
+(def iss-view {:context (.getContext earth-canvas \"2d\")
                  :width (.-width earth-canvas)
                  :height (.-height earth-canvas)
                  :center earth-pos
@@ -139,19 +139,19 @@
 (def iss-speed (orbital-speed iss-earth))
 (def iss (atom {:position (vec3 (- iss-earth earth-barycentre) 0 0)
                 :speed (vec3 0
-                             (* (cos iss-angle) (orbital-speed iss-earth))
-                             (* (sin iss-angle) (orbital-speed iss-earth)))}))
+                             (* (cos iss-angle) iss-speed)
+                             (* (sin iss-angle) iss-speed))}))
 
 (defn update! []
   (let [dt 60.0
         position (:position @iss)]
     (when (visible? position)
-      (circle earth-view position 54.5 \"red\"))
+      (circle iss-view position 54.5 \"red\"))
     (swap! iss runge-kutta dt (state-gradient acceleration) state-add state-scale)
-    (set! (.-animationFrame js/window) (js/requestAnimationFrame update!))))
+    (set! (.-issFrame js/window) (js/requestAnimationFrame update!))))
 
-(clear! earth-view)
-(circle earth-view earth-pos earth-radius \"blue\")
+(clear! iss-view)
+(circle iss-view earth-pos earth-radius \"blue\")
 
 (update!)"]
   [:canvas#earth-canvas.mt-2
@@ -175,7 +175,7 @@
 (kind/scittle
  '(do
     (defn stop-iss! []
-      (when-let [frame (.-animationFrame js/window)]
+      (when-let [frame (.-issFrame js/window)]
                 (js/cancelAnimationFrame frame))
       (set! (.-textContent (js/document.getElementById "output-iss")) ""))
     (defn play-iss! []
@@ -199,31 +199,35 @@
    {:rows 10
     :style {:width "100%" :font-size "0.8rem"}}
 "(def artemis-canvas (js/document.getElementById \"artemis-canvas\"))
-(def earth-view {:context (.getContext artemis-canvas \"2d\")
-                 :width (.-width artemis-canvas)
-                 :height (.-height artemis-canvas)
-                 :center earth-pos
-                 :scale (/ (.-height artemis-canvas) earth-radius 3)})
-(def iss-earth (+ earth-radius 400e+3))
-(def iss-angle (to-radians 30))
-(def iss-speed (orbital-speed iss-earth))
-(def iss (atom {:position (vec3 (- iss-earth earth-barycentre) 0 0)
-                :speed (vec3 0
-                             (* (cos iss-angle) (orbital-speed iss-earth))
-                             (* (sin iss-angle) (orbital-speed iss-earth)))}))
+(def artemis-view {:context (.getContext artemis-canvas \"2d\")
+                   :width (.-width artemis-canvas)
+                   :height (.-height artemis-canvas)
+                   :center (mult (add earth-pos moon-pos) 0.5)
+                   :scale (/ (.-width artemis-canvas) earth-moon 1.1)})
+(def artemis-earth (+ earth-radius 400e+3))
+(def artemis-angle (to-radians 0))
+(def artemis-speed (* 1.4 (orbital-speed artemis-earth)))
+(def artemis (atom {:position (vec3 (- (* (sin artemis-angle) artemis-earth) earth-barycentre)
+                                    (* (cos artemis-angle) artemis-earth)
+                                    0)
+                    :speed (vec3 (* (cos artemis-angle) artemis-speed)
+                                 (- (* (sin artemis-angle) artemis-speed))
+                                 0)}))
 
 (defn update! []
-  (let [dt 60.0
-        position (:position @iss)]
+  (let [dt 10.0
+        position (:position @artemis)]
     (when (visible? position)
-      (circle earth-view position 54.5 \"red\"))
-    (swap! iss runge-kutta dt (state-gradient acceleration) state-add state-scale)
-    (set! (.-animationFrame js/window) (js/requestAnimationFrame update!))))
+      (circle artemis-view position 54.5 \"red\"))
+    (when (not (landed? position))
+      (swap! artemis runge-kutta dt (state-gradient acceleration) state-add state-scale)
+      (set! (.-artemisFrame js/window) (js/requestAnimationFrame update!)))))
 
-(clear! earth-view)
-(circle earth-view earth-pos earth-radius \"blue\")
+(clear! artemis-view)
+(circle artemis-view earth-pos earth-radius \"blue\")
 
-(update!)"]
+(update!)
+@artemis"]
   [:canvas#artemis-canvas.mt-2
    {:width 640
     :height 400
@@ -245,7 +249,7 @@
 (kind/scittle
  '(do
     (defn stop-artemis! []
-      (when-let [frame (.-animationFrame js/window)]
+      (when-let [frame (.-artemisFrame js/window)]
                 (js/cancelAnimationFrame frame))
       (set! (.-textContent (js/document.getElementById "output-artemis")) ""))
     (defn play-artemis! []
