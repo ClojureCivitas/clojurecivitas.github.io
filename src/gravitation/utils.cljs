@@ -104,7 +104,7 @@
 (defn clear!
   "Clear canvas using the specified context"
   [{:keys [width height context]}]
-  (set! (.-fillStyle context) \"black\")
+  (set! (.-fillStyle context) "black")
   (.fillRect context 0 0 width height))
 
 
