@@ -125,7 +125,7 @@
 ^:kindly/hide-code
 (kind/hiccup
  [:div
-  [:textarea#code.form-control.font-monospace
+  [:textarea#code-iss.form-control.font-monospace
    {:rows 10
     :style {:width "100%" :font-size "0.8rem"}}
 "(def earth-canvas (js/document.getElementById \"earth-canvas\"))
@@ -133,28 +133,27 @@
                  :width (.-width earth-canvas)
                  :height (.-height earth-canvas)
                  :center earth-pos
-                 :scale (/ 100 earth-radius)})
+                 :scale (/ (.-height earth-canvas) earth-radius 3)})
 (def iss-earth (+ earth-radius 400e+3))
 (def iss-angle (to-radians 30))
 (def iss-speed (orbital-speed iss-earth))
 (def iss (atom {:position (vec3 (- iss-earth earth-barycentre) 0 0)
                 :speed (vec3 0
-                             (* (cos iss-angle) (orbital-speed iss-earth)) 
+                             (* (cos iss-angle) (orbital-speed iss-earth))
                              (* (sin iss-angle) (orbital-speed iss-earth)))}))
-(def dt 10.0)
 
 (defn update! []
-  (let [position (:position @iss)]
+  (let [dt 60.0
+        position (:position @iss)]
     (when (visible? position)
-      (circle earth-view position 54.5 \"red\")))
-  (swap! iss runge-kutta dt (state-gradient acceleration) state-add state-scale)
-  (set! (.-animationFrame js/window) (js/requestAnimationFrame update!)))
+      (circle earth-view position 54.5 \"red\"))
+    (swap! iss runge-kutta dt (state-gradient acceleration) state-add state-scale)
+    (set! (.-animationFrame js/window) (js/requestAnimationFrame update!))))
 
 (clear! earth-view)
 (circle earth-view earth-pos earth-radius \"blue\")
 
-(update!)
-"]
+(update!)"]
   [:canvas#earth-canvas.mt-2
    {:width 640
     :height 400
@@ -164,30 +163,100 @@
             :border "1px solid #ccc"}}]
   [:div.mt-2.d-flex.align-items-center
    [:button#play-button.btn.btn-primary.me-2
-    {:onClick "play()"}
+    {:onClick "playIss()"}
     "Play"]
    [:button#reset-button.btn.btn-secondary
-    {:onClick "stop()"}
+    {:onClick "stopIss()"}
     "Stop"]
-   [:div#output.ms-3 {:role "status"}]]
+   [:div#output-iss.ms-3 {:role "status"}]]
   [:script {:src "utils.cljs" :type "application/x-scittle"}]])
 
 ^:kindly/hide-code
 (kind/scittle
  '(do
-    (defn stop! []
+    (defn stop-iss! []
       (when-let [frame (.-animationFrame js/window)]
                 (js/cancelAnimationFrame frame))
-      (set! (.-textContent (js/document.getElementById "output")) ""))
-    (defn play! []
-      (let [code (.-value (js/document.getElementById "code"))
-            output-elem (js/document.getElementById "output")]
-        (stop!)
+      (set! (.-textContent (js/document.getElementById "output-iss")) ""))
+    (defn play-iss! []
+      (let [code (.-value (js/document.getElementById "code-iss"))
+            output-elem (js/document.getElementById "output-iss")]
+        (stop-iss!)
         (try
           (let [result (js/scittle.core.eval_string code)]
             (set! (.-textContent output-elem) (str result)))
           (catch :default e
             (set! (.-textContent output-elem)
                   (str "Error: " (.-message e)))))))
-    (set! (.-play js/window) play!)
-    (set! (.-stop js/window) stop!)))
+    (set! (.-playIss js/window) play-iss!)
+    (set! (.-stopIss js/window) stop-iss!)))
+
+
+^:kindly/hide-code
+(kind/hiccup
+ [:div
+  [:textarea#code-artemis.form-control.font-monospace
+   {:rows 10
+    :style {:width "100%" :font-size "0.8rem"}}
+"(def artemis-canvas (js/document.getElementById \"artemis-canvas\"))
+(def earth-view {:context (.getContext artemis-canvas \"2d\")
+                 :width (.-width artemis-canvas)
+                 :height (.-height artemis-canvas)
+                 :center earth-pos
+                 :scale (/ (.-height artemis-canvas) earth-radius 3)})
+(def iss-earth (+ earth-radius 400e+3))
+(def iss-angle (to-radians 30))
+(def iss-speed (orbital-speed iss-earth))
+(def iss (atom {:position (vec3 (- iss-earth earth-barycentre) 0 0)
+                :speed (vec3 0
+                             (* (cos iss-angle) (orbital-speed iss-earth))
+                             (* (sin iss-angle) (orbital-speed iss-earth)))}))
+
+(defn update! []
+  (let [dt 60.0
+        position (:position @iss)]
+    (when (visible? position)
+      (circle earth-view position 54.5 \"red\"))
+    (swap! iss runge-kutta dt (state-gradient acceleration) state-add state-scale)
+    (set! (.-animationFrame js/window) (js/requestAnimationFrame update!))))
+
+(clear! earth-view)
+(circle earth-view earth-pos earth-radius \"blue\")
+
+(update!)"]
+  [:canvas#artemis-canvas.mt-2
+   {:width 640
+    :height 400
+    :style {:background "black"
+            :width "100%"
+            :height "50%"
+            :border "1px solid #ccc"}}]
+  [:div.mt-2.d-flex.align-items-center
+   [:button#play-button.btn.btn-primary.me-2
+    {:onClick "playArtemis()"}
+    "Play"]
+   [:button#reset-button.btn.btn-secondary
+    {:onClick "stopArtemis()"}
+    "Stop"]
+   [:div#output-artemis.ms-3 {:role "status"}]]
+  [:script {:src "utils.cljs" :type "application/x-scittle"}]])
+
+^:kindly/hide-code
+(kind/scittle
+ '(do
+    (defn stop-artemis! []
+      (when-let [frame (.-animationFrame js/window)]
+                (js/cancelAnimationFrame frame))
+      (set! (.-textContent (js/document.getElementById "output-artemis")) ""))
+    (defn play-artemis! []
+      (let [code (.-value (js/document.getElementById "code-artemis"))
+            output-elem (js/document.getElementById "output-artemis")]
+        (stop-artemis!)
+        (try
+          (let [result (js/scittle.core.eval_string code)]
+            (set! (.-textContent output-elem) (str result)))
+          (catch :default e
+            (set! (.-textContent output-elem)
+                  (str "Error: " (.-message e)))))))
+    (set! (.-playArtemis js/window) play-artemis!)
+    (set! (.-stopArtemis js/window) stop-artemis!)))
