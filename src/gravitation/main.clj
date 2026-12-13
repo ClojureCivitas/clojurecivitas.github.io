@@ -3,7 +3,7 @@
   :clay             {:title  "Simulation of Gravitation"
                      :external-requirements []
                      :quarto {:author   [:janwedekind]
-                              :draft    true
+                              :draft    false
                               :description "Simulation of how space objects move inside the Earth-Moon System"
                               :image    "lagrange.svg"
                               :type     :post
@@ -56,7 +56,9 @@
 (def gravitational-constant 6.674e-11)
 
 ;; Kepler's third law can be used to determine the orbital period of the Moon and the speed of rotation of the coordinate system.
-(def orbital-period (* 2 PI (sqrt (/ (pow earth-moon 3) (* gravitational-constant (+ earth-mass moon-mass))))))
+(def orbital-period
+  (* 2 PI (sqrt (/ (pow earth-moon 3)
+                   (* gravitational-constant (+ earth-mass moon-mass))))))
 
 ;; We can look at the orbital period in days.
 (/ orbital-period 24 60 60)
@@ -234,7 +236,7 @@
    [:button#reset-iss-button.btn.btn-secondary
     {:onClick "stopIss()"}
     "Stop"]
-   [:div#output-iss.ms-3 {:role "status"}]]
+   [:div#output-iss.ms-3.font-monospace {:role "status"}]]
   [:script {:src "utils.cljs" :type "application/x-scittle"}]])
 
 ^:kindly/hide-code
@@ -290,8 +292,9 @@
         position (:position @artemis)
         dist-earth (* 0.001 (- (mag (sub position earth-pos)) earth-radius))
         dist-moon (* 0.001 (- (mag (sub position moon-pos)) moon-radius))]
-    (set! (.-textContent output-artemis) (str \"Distance to Earth: \" (.toFixed dist-earth 3) \" km\"
-                                              \"Distance to Moon: \" (.toFixed dist-moon 3) \" km\"))
+    (set! (.-textContent output-artemis)
+          (str \"Distance to Earth: \" (.toFixed dist-earth 3) \" km \"
+               \"Distance to Moon: \" (.toFixed dist-moon 3) \" km\"))
     (when (visible? position)
       (circle artemis-view position 54.5 \"red\"))
     (when (not (landed? position))
@@ -318,7 +321,7 @@
    [:button#reset-artemis-button.btn.btn-secondary
     {:onClick "stopArtemis()"}
     "Stop"]
-   [:div#output-artemis.ms-3 {:role "status"}]]])
+    [:div#output-artemis.ms-3.font-monospace {:role "status"}]]])
 
 ^:kindly/hide-code
 (kind/scittle
@@ -378,8 +381,9 @@
         position (:position @kordylewski)
         dist-earth (* 0.001 (- (mag (sub position earth-pos)) earth-radius))
         dist-moon (* 0.001 (- (mag (sub position moon-pos)) moon-radius))]
-    (set! (.-textContent output-kordylewski) (str \"Distance to Earth: \" (.toFixed dist-earth 3) \" km\"
-                                              \"Distance to Moon: \" (.toFixed dist-moon 3) \" km\"))
+    (set! (.-textContent output-kordylewski)
+      (str \"Distance to Earth: \" (.toFixed dist-earth 3) \" km \"
+           \"Distance to Moon: \" (.toFixed dist-moon 3) \" km\"))
     (when (visible? position)
       (circle kordylewski-view position 54.5 \"red\"))
     (when (not (landed? position))
@@ -406,7 +410,7 @@
    [:button#reset-kordylewski-button.btn.btn-secondary
     {:onClick "stopKordylewski()"}
     "Stop"]
-   [:div#output-kordylewski.ms-3 {:role "status"}]]])
+    [:div#output-kordylewski.ms-3.font-monospace {:role "status"}]]])
 
 ^:kindly/hide-code
 (kind/scittle
@@ -427,3 +431,11 @@
                   (str "Error: " (.-message e)))))))
     (set! (.-playKordylewski js/window) play-kordylewski!)
     (set! (.-stopKordylewski js/window) stop-kordylewski!)))
+
+
+;; I encourage you to try changing one value at a time and press *Play* to see what changes to the trajectories you can achieve.
+;; What happens if you give the ISS a higher initial speed?
+;; Can you achieve a closer lunar encounter?
+;; How does an object near L5 behave if you go in a different direction?
+;;
+;; I hope you will have as much fun with this space sandbox as I did!
