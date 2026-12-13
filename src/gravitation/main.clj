@@ -36,6 +36,9 @@
 ;; and Coriolis terms. Lagrange points are equilibrium positions in this rotating frame: an object placed
 ;; at one with zero velocity relative to the frame has zero net acceleration.
 ;;
+;; In the demos, red dots mark sampled positions and accumulate into trails.
+;; Each example advances a different amount of simulated time per animation frame.
+;;
 ;; In the Earth-Moon system both Earth and Moon orbit the Earth-Moon barycentre which is below the Earth's surface.
 ;; Here we are defining the average distance, mass, and average radius for the Earth and Moon.
 
@@ -179,6 +182,7 @@
 ^:kindly/hide-code
 (kind/hiccup
  [:div
+  [:label.form-label {:for "code-iss"} "Editable ISS simulation code"]
   [:textarea#code-iss.form-control.font-monospace
    {:rows 32
     :style {:width "100%" :font-size "0.8rem"}}
@@ -198,19 +202,19 @@
                                   (* (sin iss-angle) iss-speed))
                         (cross omega iss-pos))}))
 
-(defn update! []
+(letfn [(update! []
   (let [dt 10.0
         position (:position @iss)]
     (when (visible? position)
       (circle iss-view position 54.5 \"red\"))
     (swap! iss runge-kutta dt (state-change acceleration) state-add state-scale)
-    (set! (.-issFrame js/window) (js/requestAnimationFrame update!))))
+    (set! (.-issFrame js/window) (js/requestAnimationFrame update!))))]
 
 (clear! iss-view)
 (circle iss-view earth-pos earth-radius \"blue\")
 (circle iss-view moon-pos moon-radius \"grey\")
 
-(update!)
+(update!))
 \"ISS code evaluated\""]
   [:canvas#earth-canvas.mt-2
    {:width 640
@@ -249,12 +253,13 @@
     (set! (.-playIss js/window) play-iss!)
     (set! (.-stopIss js/window) stop-iss!)))
 
-;; Next we try an Artemis II inspired idealized free return trajectory.
+;; Next we try an Artemis II-inspired idealized free return trajectory.
 ;; Here we start with a larger speed near the Earth and then fly towards the future position of the Moon.
 ;; After a close encounter with the Moon, the spacecraft ends up on a free return trajectory ending with a splashdown on Earth.
 ^:kindly/hide-code
 (kind/hiccup
  [:div
+  [:label.form-label {:for "code-artemis"} "Editable Artemis free-return simulation code"]
   [:textarea#code-artemis.form-control.font-monospace
    {:rows 32
     :style {:width "100%" :font-size "0.8rem"}}
@@ -274,20 +279,20 @@
                                  (* (sin artemis-angle) artemis-speed)
                                  0)}))
 
-(defn update! []
+(letfn [(update! []
   (let [dt (/ 1000000.0 (mag (:speed @artemis)))
         position (:position @artemis)]
     (when (visible? position)
       (circle artemis-view position 54.5 \"red\"))
     (when (not (landed? position))
       (swap! artemis runge-kutta dt (state-change acceleration) state-add state-scale)
-      (set! (.-artemisFrame js/window) (js/requestAnimationFrame update!)))))
+      (set! (.-artemisFrame js/window) (js/requestAnimationFrame update!)))))]
 
 (clear! artemis-view)
 (circle artemis-view earth-pos earth-radius \"blue\")
 (circle artemis-view moon-pos moon-radius \"grey\")
 
-(update!)
+(update!))
 \"Artemis code evaluated\""]
   [:canvas#artemis-canvas.mt-2
    {:width 640
@@ -328,7 +333,7 @@
 ;; The final simulation is about the motion of an object near a [Lagrange](https://en.wikipedia.org/wiki/Lagrange_point) point.
 ;; There are five Lagrange points where L4 and L5 are stable in this Earth-Moon model.
 ;;
-;; ![Lagrange points](lagrange.svg)
+;; ![Original schematic (not to scale): Earth (blue), Moon (gray), and L1–L5 (red).](lagrange.svg)
 ;;
 ;; Here we put an object at L5 but give it a non-zero speed relative to the Lagrange point.
 ;; The motions relative to the Earth Moon system are quite complicated.
@@ -336,6 +341,7 @@
 ^:kindly/hide-code
 (kind/hiccup
  [:div
+  [:label.form-label {:for "code-kordylewski"} "Editable L5-object simulation code"]
   [:textarea#code-kordylewski.form-control.font-monospace
    {:rows 32
     :style {:width "100%" :font-size "0.8rem"}}
@@ -356,20 +362,20 @@
                    :scale (/ (.-width kordylewski-canvas) 2000e+3)})
 
 
-(defn update! []
+(letfn [(update! []
   (let [dt 7200.0
         position (:position @kordylewski)]
     (when (visible? position)
       (circle kordylewski-view position 54.5 \"red\"))
     (when (not (landed? position))
       (swap! kordylewski runge-kutta dt (state-change acceleration) state-add state-scale)
-      (set! (.-kordylewskiFrame js/window) (js/requestAnimationFrame update!)))))
+      (set! (.-kordylewskiFrame js/window) (js/requestAnimationFrame update!)))))]
 
 (clear! kordylewski-view)
 (circle kordylewski-view earth-pos earth-radius \"blue\")
 (circle kordylewski-view moon-pos moon-radius \"grey\")
 
-(update!)
+(update!))
 \"asteroid code evaluated\""]
   [:canvas#kordylewski-canvas.mt-2
    {:width 640
