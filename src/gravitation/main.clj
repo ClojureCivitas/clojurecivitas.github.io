@@ -317,6 +317,9 @@
 
 ;; The final simulation is about the motion of an object near a [Lagrange](https://en.wikipedia.org/wiki/Lagrange_point) point.
 ;; There are five Lagrange points where L4 and L5 are stable.
+;;
+;; ![Lagrange points](lagrange.svg)
+;;
 ;; Here we put an object at L5 but give it a non-zero speed relative to the Lagrange point.
 ;; The motions relative to the Earth Moon system are quite complicated.
 ;; You can have a play with the speed and position and see what happens.
