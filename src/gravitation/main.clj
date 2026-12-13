@@ -56,7 +56,9 @@
 (def gravitational-constant 6.674e-11)
 
 ;; Kepler's third law can be used to determine the orbital period of the Moon and the speed of rotation of the coordinate system.
-(def orbital-period (* 2 PI (sqrt (/ (pow earth-moon 3) (* gravitational-constant (+ earth-mass moon-mass))))))
+(def orbital-period
+  (* 2 PI (sqrt (/ (pow earth-moon 3)
+                   (* gravitational-constant (+ earth-mass moon-mass))))))
 
 ;; We can look at the orbital period in days.
 (/ orbital-period 24 60 60)
@@ -290,8 +292,9 @@
         position (:position @artemis)
         dist-earth (* 0.001 (- (mag (sub position earth-pos)) earth-radius))
         dist-moon (* 0.001 (- (mag (sub position moon-pos)) moon-radius))]
-    (set! (.-textContent output-artemis) (str \"Distance to Earth: \" (.toFixed dist-earth 3) \" km \"
-                                              \"Distance to Moon: \" (.toFixed dist-moon 3) \" km\"))
+    (set! (.-textContent output-artemis)
+          (str \"Distance to Earth: \" (.toFixed dist-earth 3) \" km \"
+               \"Distance to Moon: \" (.toFixed dist-moon 3) \" km\"))
     (when (visible? position)
       (circle artemis-view position 54.5 \"red\"))
     (when (not (landed? position))
@@ -378,8 +381,9 @@
         position (:position @kordylewski)
         dist-earth (* 0.001 (- (mag (sub position earth-pos)) earth-radius))
         dist-moon (* 0.001 (- (mag (sub position moon-pos)) moon-radius))]
-    (set! (.-textContent output-kordylewski) (str \"Distance to Earth: \" (.toFixed dist-earth 3) \" km \"
-                                              \"Distance to Moon: \" (.toFixed dist-moon 3) \" km\"))
+    (set! (.-textContent output-kordylewski)
+      (str \"Distance to Earth: \" (.toFixed dist-earth 3) \" km \"
+           \"Distance to Moon: \" (.toFixed dist-moon 3) \" km\"))
     (when (visible? position)
       (circle kordylewski-view position 54.5 \"red\"))
     (when (not (landed? position))
