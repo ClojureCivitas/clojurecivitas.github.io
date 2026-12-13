@@ -121,8 +121,10 @@
 (defn circle
   "Determine coordinates of circle and draw it using the context"
   [{:keys [context width height center scale]} pos radius color]
-  (let [[x y _] (add (mult (sub pos center) scale) (vec3 (/ width 2) (/ height 2) 0))
-        r       (* radius scale)]
+  (let [[dx dy _] (mult (sub pos center) scale)
+        x         (+ (/ width 2) dx)
+        y         (- (/ height 2) dy)
+        r         (* radius scale)]
     (set! (.-fillStyle context) color)
     (if (>= r 1.0)
       (do

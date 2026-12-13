@@ -64,7 +64,13 @@
   (sub (cross omega (cross omega position))))
 
 
-((gravitation (vec3 (- earth-barycentre) 0 0) earth-mass) (vec3 moon-barycentre 0 0))
+(def earth-pos (vec3 (- earth-barycentre) 0 0))
+(def moon-pos (vec3 moon-barycentre 0 0))
+(def gravitation-earth (gravitation earth-pos earth-mass))
+(def gravitation-moon (gravitation moon-pos moon-mass))
+
+
+(gravitation-earth (vec3 moon-barycentre 0 0))
 
 (centrifugal-acceleration omega (vec3 moon-barycentre 0 0))
 
@@ -73,12 +79,6 @@
   "Determine coriolis acceleration for a moving particle in a rotating coordinate system"
   [omega speed]
   (sub (mult (cross omega speed) 2.0)))
-
-
-(def earth-pos (vec3 (- earth-barycentre) 0 0))
-(def moon-pos (vec3 moon-barycentre 0 0))
-(def gravitation-earth (gravitation earth-pos earth-mass))
-(def gravitation-moon (gravitation moon-pos moon-mass))
 
 
 (defn acceleration
@@ -152,20 +152,22 @@
     :style {:width "100%" :font-size "0.8rem"}}
 "(def earth-canvas (js/document.getElementById \"earth-canvas\"))
 (def iss-view {:context (.getContext earth-canvas \"2d\")
-                 :width (.-width earth-canvas)
-                 :height (.-height earth-canvas)
-                 :center earth-pos
-                 :scale (/ (.-height earth-canvas) earth-radius 3)})
+               :width (.-width earth-canvas)
+               :height (.-height earth-canvas)
+               :center earth-pos
+               :scale (/ (.-height earth-canvas) earth-radius 3)})
 (def iss-earth (+ earth-radius 400e+3))
-(def iss-angle (to-radians 30))
+(def iss-pos (vec3 (- iss-earth earth-barycentre) 0 0))
+(def iss-angle (to-radians -30))
 (def iss-speed (orbital-speed iss-earth))
-(def iss (atom {:position (vec3 (- iss-earth earth-barycentre) 0 0)
-                :speed (vec3 0
-                             (* (cos iss-angle) iss-speed)
-                             (* (sin iss-angle) iss-speed))}))
+(def iss (atom {:position iss-pos
+                :speed (sub (vec3 0
+                                  (* (cos iss-angle) iss-speed)
+                                  (* (sin iss-angle) iss-speed))
+                        (cross omega iss-pos))}))
 
 (defn update! []
-  (let [dt 60.0
+  (let [dt 10.0
         position (:position @iss)]
     (when (visible? position)
       (circle iss-view position 54.5 \"red\"))
@@ -176,7 +178,8 @@
 (circle iss-view earth-pos earth-radius \"blue\")
 (circle iss-view moon-pos moon-radius \"grey\")
 
-(update!)"]
+(update!)
+\"ISS is flying\""]
   [:canvas#earth-canvas.mt-2
    {:width 640
     :height 400
@@ -250,7 +253,8 @@
 (circle artemis-view earth-pos earth-radius \"blue\")
 (circle artemis-view moon-pos moon-radius \"grey\")
 
-(update!)"]
+(update!)
+\"Artemis is flying\""]
   [:canvas#artemis-canvas.mt-2
    {:width 640
     :height 400
@@ -325,7 +329,8 @@
 (circle kordylewski-view earth-pos earth-radius \"blue\")
 (circle kordylewski-view moon-pos moon-radius \"grey\")
 
-(update!)"]
+(update!)
+\"asteroid is flying\""]
   [:canvas#kordylewski-canvas.mt-2
    {:width 640
     :height 400
