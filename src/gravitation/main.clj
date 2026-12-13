@@ -7,7 +7,7 @@
                               :description "Simulation of how space objects move inside the Earth-Moon System"
                               :image    "gravitation.png"
                               :type     :post
-                              :date     "2026-12-12"
+                              :date     "2026-12-13"
                               :category :ml
                               :tags     [:physics :gravitation :gravitation :simulation]}}}
 
