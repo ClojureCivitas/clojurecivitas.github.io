@@ -95,12 +95,6 @@
   (fn [{:keys [position speed]} _dt]
     {:position speed :speed (acceleration position speed)}))
 
-(defn clear!
-  "Clear canvas using the specified context"
-  [{:keys [width height context]}]
-  (set! (.-fillStyle context) "black")
-  (.fillRect context 0 0 width height))
-
 (defn visible?
   "Check visible of space object"
   [position]
@@ -117,6 +111,12 @@
         moon-object (sub position moon-pos)]
     (or (<= (mag earth-object) earth-radius)
         (<= (mag moon-object) moon-radius))))
+
+(defn clear!
+  "Clear canvas using the specified context"
+  [{:keys [width height context]}]
+  (set! (.-fillStyle context) "black")
+  (.fillRect context 0 0 width height))
 
 (defn circle
   "Determine coordinates of circle and draw it using the context"

@@ -38,6 +38,8 @@
 (/ orbital-period 24 60 60)
 (def omega (vec3 0 0 (/ (* 2 PI) orbital-period)))
 
+(defn orbital-speed [r] (sqrt (/ (* gravitational-constant earth-mass) r)))
+
 (defn sqr [x] (* x x))
 
 (defn gravitation
@@ -73,8 +75,10 @@
   (sub (mult (cross omega speed) 2.0)))
 
 
-(def gravitation-earth (gravitation (vec3 (- earth-barycentre) 0 0) earth-mass))
-(def gravitation-moon (gravitation (vec3 moon-barycentre 0 0) moon-mass))
+(def earth-pos (vec3 (- earth-barycentre) 0 0))
+(def moon-pos (vec3 moon-barycentre 0 0))
+(def gravitation-earth (gravitation earth-pos earth-mass))
+(def gravitation-moon (gravitation moon-pos moon-mass))
 
 
 (defn acceleration
@@ -122,11 +126,29 @@
     {::position speed ::speed (acceleration position speed)}))
 
 
+(defn visible?
+  "Check visible of space object"
+  [position]
+  (let [earth-object (sub position earth-pos)
+        moon-object (sub position moon-pos)]
+    (or (pos? (earth-object 2))
+        (and (> (+ (sqr (earth-object 0)) (sqr (earth-object 1))) (sqr earth-radius))
+             (> (+ (sqr (moon-object 0)) (sqr (moon-object 1))) (sqr moon-radius))))))
+
+(defn landed?
+  "Check whether spacecraft is landed/crashed"
+  [position]
+  (let [earth-object (sub position earth-pos)
+        moon-object (sub position moon-pos)]
+    (or (<= (mag earth-object) earth-radius)
+        (<= (mag moon-object) moon-radius))))
+
+
 ^:kindly/hide-code
 (kind/hiccup
  [:div
   [:textarea#code-iss.form-control.font-monospace
-   {:rows 10
+   {:rows 32
     :style {:width "100%" :font-size "0.8rem"}}
 "(def earth-canvas (js/document.getElementById \"earth-canvas\"))
 (def iss-view {:context (.getContext earth-canvas \"2d\")
@@ -197,7 +219,7 @@
 (kind/hiccup
  [:div
   [:textarea#code-artemis.form-control.font-monospace
-   {:rows 10
+   {:rows 32
     :style {:width "100%" :font-size "0.8rem"}}
 "(def artemis-canvas (js/document.getElementById \"artemis-canvas\"))
 (def artemis-view {:context (.getContext artemis-canvas \"2d\")
@@ -271,13 +293,14 @@
 (kind/hiccup
  [:div
   [:textarea#code-kordylewski.form-control.font-monospace
-   {:rows 10
+   {:rows 32
     :style {:width "100%" :font-size "0.8rem"}}
 "(def kordylewski-canvas (js/document.getElementById \"kordylewski-canvas\"))
 
 (def kordylewski-earth earth-moon)
 (def kordylewski-angle (to-radians 60))
-(def kordylewski (atom {:position (vec3 (- (* (cos kordylewski-angle) kordylewski-earth) earth-barycentre)
+(def kordylewski (atom {:position (vec3 (- (* (cos kordylewski-angle) kordylewski-earth)
+                                           earth-barycentre)
                                     (- (* (sin kordylewski-angle) kordylewski-earth))
                                     0)
                     :speed (vec3 0.1 0 0)}))
