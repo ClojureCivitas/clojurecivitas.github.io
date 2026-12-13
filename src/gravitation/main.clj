@@ -188,6 +188,7 @@
     :style {:width "100%" :font-size "0.8rem"}}
 "(def earth-canvas (js/document.getElementById \"earth-canvas\"))
 (def output-iss (js/document.getElementById \"output-iss\"))
+
 (def iss-view {:context (.getContext earth-canvas \"2d\")
                :width (.-width earth-canvas)
                :height (.-height earth-canvas)
@@ -206,10 +207,10 @@
 (letfn [(update! []
   (let [dt 10.0
         position (:position @iss)
-        altitude (- (mag (sub position earth-pos)) earth-radius)]
+        altitude (* 0.001 (- (mag (sub position earth-pos)) earth-radius))]
     (when (visible? position)
       (circle iss-view position 54.5 \"red\"))
-    (set! (.-textContent output-iss) (str \"ISS altitude: \" (.toFixed altitude 0) \" m\"))
+    (set! (.-textContent output-iss) (str \"ISS altitude: \" (.toFixed altitude 3) \" km\"))
     (swap! iss runge-kutta dt (state-change acceleration) state-add state-scale)
     (set! (.-issFrame js/window) (js/requestAnimationFrame update!))))]
 
@@ -267,6 +268,8 @@
    {:rows 32
     :style {:width "100%" :font-size "0.8rem"}}
 "(def artemis-canvas (js/document.getElementById \"artemis-canvas\"))
+(def output-artemis (js/document.getElementById \"output-artemis\"))
+
 (def artemis-view {:context (.getContext artemis-canvas \"2d\")
                    :width (.-width artemis-canvas)
                    :height (.-height artemis-canvas)
@@ -284,7 +287,11 @@
 
 (letfn [(update! []
   (let [dt (/ 1000000.0 (mag (:speed @artemis)))
-        position (:position @artemis)]
+        position (:position @artemis)
+        dist-earth (* 0.001 (- (mag (sub position earth-pos)) earth-radius))
+        dist-moon (* 0.001 (- (mag (sub position moon-pos)) moon-radius))]
+    (set! (.-textContent output-artemis) (str \"Distance to Earth: \" (.toFixed dist-earth 3) \" km\"
+                                              \"Distance to Moon: \" (.toFixed dist-moon 3) \" km\"))
     (when (visible? position)
       (circle artemis-view position 54.5 \"red\"))
     (when (not (landed? position))
@@ -349,6 +356,7 @@
    {:rows 32
     :style {:width "100%" :font-size "0.8rem"}}
 "(def kordylewski-canvas (js/document.getElementById \"kordylewski-canvas\"))
+(def output-kordylewski (js/document.getElementById \"output-kordylewski\"))
 
 (def kordylewski-earth earth-moon)
 (def kordylewski-angle (to-radians 60))
@@ -367,7 +375,11 @@
 
 (letfn [(update! []
   (let [dt 7200.0
-        position (:position @kordylewski)]
+        position (:position @kordylewski)
+        dist-earth (* 0.001 (- (mag (sub position earth-pos)) earth-radius))
+        dist-moon (* 0.001 (- (mag (sub position moon-pos)) moon-radius))]
+    (set! (.-textContent output-kordylewski) (str \"Distance to Earth: \" (.toFixed dist-earth 3) \" km\"
+                                              \"Distance to Moon: \" (.toFixed dist-moon 3) \" km\"))
     (when (visible? position)
       (circle kordylewski-view position 54.5 \"red\"))
     (when (not (landed? position))
