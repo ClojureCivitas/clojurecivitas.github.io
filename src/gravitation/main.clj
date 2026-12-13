@@ -8,8 +8,8 @@
                               :image    "lagrange.svg"
                               :type     :post
                               :date     "2026-12-13"
-                              :category :ml
-                              :tags     [:physics :gravitation :gravitation :simulation]}}}
+                              :category :simulation
+                              :tags     [:physics :gravitation :simulation]}}}
 
 
 (ns gravitation.main
@@ -113,7 +113,8 @@
                (centrifugal-acceleration omega position)
                (coriolis-acceleration omega speed)]))
 
-;; For highly accurate numerical integration we use the 4th order Runge-Kutta integration method where dy is a function of the state y and the time.
+;; For reasonably accurate numerical integration we use the 4th order Runge-Kutta integration method with small time steps where dy is a function of the state y and the time.
+;; Note that in general *dy* takes both a state and time argument but the time argument is ignored here.
 (defn runge-kutta
   "Runge-Kutta integration method"
   [y0 dt dy + *]
@@ -212,10 +213,10 @@
             :height "50%"
             :border "1px solid #ccc"}}]
   [:div.mt-2.d-flex.align-items-center
-   [:button#play-button.btn.btn-primary.me-2
+   [:button#play-iss-button.btn.btn-primary.me-2
     {:onClick "playIss()"}
     "Play"]
-   [:button#reset-button.btn.btn-secondary
+   [:button#reset-iss-button.btn.btn-secondary
     {:onClick "stopIss()"}
     "Stop"]
    [:div#output-iss.ms-3 {:role "status"}]]
@@ -289,14 +290,13 @@
             :height "50%"
             :border "1px solid #ccc"}}]
   [:div.mt-2.d-flex.align-items-center
-   [:button#play-button.btn.btn-primary.me-2
+   [:button#play-artemis-button.btn.btn-primary.me-2
     {:onClick "playArtemis()"}
     "Play"]
-   [:button#reset-button.btn.btn-secondary
+   [:button#reset-artemis-button.btn.btn-secondary
     {:onClick "stopArtemis()"}
     "Stop"]
-   [:div#output-artemis.ms-3 {:role "status"}]]
-  [:script {:src "utils.cljs" :type "application/x-scittle"}]])
+   [:div#output-artemis.ms-3 {:role "status"}]]])
 
 ^:kindly/hide-code
 (kind/scittle
@@ -372,14 +372,13 @@
             :height "50%"
             :border "1px solid #ccc"}}]
   [:div.mt-2.d-flex.align-items-center
-   [:button#play-button.btn.btn-primary.me-2
+   [:button#play-kordylewski-button.btn.btn-primary.me-2
     {:onClick "playKordylewski()"}
     "Play"]
-   [:button#reset-button.btn.btn-secondary
+   [:button#reset-kordylewski-button.btn.btn-secondary
     {:onClick "stopKordylewski()"}
     "Stop"]
-   [:div#output-kordylewski.ms-3 {:role "status"}]]
-  [:script {:src "utils.cljs" :type "application/x-scittle"}]])
+   [:div#output-kordylewski.ms-3 {:role "status"}]]])
 
 ^:kindly/hide-code
 (kind/scittle
