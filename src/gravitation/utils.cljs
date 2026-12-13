@@ -19,15 +19,15 @@
    (- (* uz vx) (* ux vz))
    (- (* ux vy) (* uy vx))])
 
-(def earth-barycentre 4671e+3)
 (def earth-mass 5.9722e+24)
 (def earth-radius 6371e+3)
 
-(def moon-barycentre 379729e+3)
 (def moon-mass 7.3477e+22)
 (def moon-radius 1737.4e+3)
 
-(def earth-moon (+ earth-barycentre moon-barycentre))
+(def earth-moon 384400e+3)
+(def earth-barycentre (/ (* earth-moon moon-mass) (+ earth-mass moon-mass)))
+(def moon-barycentre (/ (* earth-moon earth-mass) (+ earth-mass moon-mass)))
 
 (def gravitational-constant 6.674e-11)
 
@@ -89,7 +89,7 @@
   [state scale]
   (into {} (for [[k v] state] [k (mult v scale)])))
 
-(defn state-gradient
+(defn state-change
   "State change from position and speed dependent acceleration"
   [acceleration]
   (fn [{:keys [position speed]} _dt]
@@ -121,8 +121,10 @@
 (defn circle
   "Determine coordinates of circle and draw it using the context"
   [{:keys [context width height center scale]} pos radius color]
-  (let [[x y _] (add (mult (sub pos center) scale) (vec3 (/ width 2) (/ height 2) 0))
-        r       (* radius scale)]
+  (let [[dx dy _] (mult (sub pos center) scale)
+        x         (+ (/ width 2) dx)
+        y         (- (/ height 2) dy)
+        r         (* radius scale)]
     (set! (.-fillStyle context) color)
     (if (>= r 1.0)
       (do

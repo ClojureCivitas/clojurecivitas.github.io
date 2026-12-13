@@ -1,31 +1,37 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg xmlns:svg="http://www.w3.org/2000/svg" xmlns="http://www.w3.org/2000/svg" version="1.0" width="500" height="400" viewBox="-250 -200 500 400" id="svg2">
-  <defs/>
-  <g style="fill-rule:evenodd; stroke-dasharray:none; stroke-dashoffset:0; stroke-linejoin:miter; stroke-miterlimit:4; stroke-opacity:1;stroke-linecap:butt; fill-opacity:1;">
-    <rect width="500" height="400" x="-250" y="-200" style="fill:#ffffff; stroke:none;" id="background"/>
-    <circle cx="0" cy="0" r="180" style="fill:none; stroke:#000000; stroke-width:2; stroke-dasharray:1.5, 5;" id="orbit"/>
-    
-    <path d="M 179,0 A 179 179 0 0 0 168.2 -61.2 L 166.4,-54.1 L 166.9,-67.4 L 175.9,-57.2 L 170.1,-61.9 A 181 181 0 0 1 181,0 z" style="fill:#000000; fill-rule:nonzero; stroke:#000000;" id="arrow"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-250 -205 500 410"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Earth–Moon Lagrange points</title>
+  <desc id="desc">Schematic, not to scale. Earth is shown in blue at the left,
+    the Moon in gray at the right, and the five Lagrange points in red.</desc>
+  <rect x="-250" y="-205" width="500" height="410" fill="white"/>
 
-    <line x1="0" y1="0" x2="90" y2="-155.9" style="fill:none; stroke:#000000; stroke-width:1.5; stroke-dasharray:6, 3;"/>
-    <line x1="0" y1="0" x2="90" y2="155.9" style="fill:none; stroke:#000000; stroke-width:1.5; stroke-dasharray:6, 3;"/>
-    <line x1="-220" y1="0" x2="220" y2="0" style="fill:none; stroke:#000000; stroke-width:1.5; stroke-dasharray:6, 3;"/>
-    <circle r="8" cx="180" cy="0" style="fill:#9999FF; fill-opacity:1; stroke:none;" id="earth"/>
-    <circle r="4" cx="165" cy="0" style="fill:#FF0000; stroke:none;" id="L1"/>
-    <circle r="4" cx="195" cy="0" style="fill:#FF0000; stroke:none;" id="L2"/>
-    <circle r="4" cx="-185" cy="0" style="fill:#FF0000; stroke:none;" id="L3"/>
-    <circle r="4" cx="90" cy="-155.9" style="fill:#FF0000; stroke:none;" id="L4"/>
-    <circle r="4" cx="90" cy="155.9" style="fill:#FF0000; stroke:none;" id="L5"/>
-    <path d="M 25,-43.3 A 50 50 0 0 1 25,43.3" style="fill:none; stroke:#000000; stroke-width:1;" id="anglearcs"/>
-    <circle cx="0" cy="0" r="18" style="fill:#ffff00; fill-opacity:0.70; stroke:#000000; stroke-width:1;" id="sun"/>
-    <g style="font-size:32px; font-style:normal; font-weight:normal; fill:#000000; stroke:none; font-family:Arial,sans-serif;">
-      <text transform="translate(50,-20)" x="0" y="0" xml:space="preserve"><tspan x="0" y="0" id="tspan3040">60°</tspan></text>
-      <text transform="translate(50,40)" x="0" y="0" xml:space="preserve"><tspan x="0" y="0" id="tspan3044">60°</tspan></text>
-      <text transform="translate(145,30)" x="0" y="0" xml:space="preserve"><tspan style="font-size:32px;" x="0" y="0">L</tspan><tspan x="15" y="6">1</tspan></text>
-      <text transform="translate(185,30)" x="0" y="0" xml:space="preserve"><tspan style="font-size:32px;" x="0" y="0">L</tspan><tspan x="15" y="6">2</tspan></text>
-      <text transform="translate(-212,30)" x="0" y="0" xml:space="preserve"><tspan style="font-size:32px;" x="0" y="0">L</tspan><tspan x="15" y="6">3</tspan></text>
-      <text transform="translate(100,-155)" x="0" y="0" xml:space="preserve"><tspan style="font-size:32px;" x="0" y="0">L</tspan><tspan x="15" y="6">4</tspan></text>
-      <text transform="translate(100,175)" x="0" y="0" xml:space="preserve"><tspan style="font-size:32px;" x="0" y="0">L</tspan><tspan x="15" y="6">5</tspan></text>
-    </g>
+  <!-- The barycentre is about 1.2 percent of the separation from Earth's centre. -->
+  <circle cx="2.2" cy="0" r="177.8" fill="none" stroke="#666"
+          stroke-width="1.5" stroke-dasharray="3 5"/>
+  <line x1="-220" y1="0" x2="225" y2="0" stroke="#777"
+        stroke-width="1" stroke-dasharray="5 4"/>
+  <line x1="0" y1="0" x2="90" y2="-155.9" stroke="#999"
+        stroke-width="1" stroke-dasharray="5 4"/>
+  <line x1="0" y1="0" x2="90" y2="155.9" stroke="#999"
+        stroke-width="1" stroke-dasharray="5 4"/>
+
+  <circle cx="0" cy="0" r="15" fill="#5577cc"/>
+  <circle cx="180" cy="0" r="7" fill="#999"/>
+  <g fill="#d22">
+    <circle cx="153" cy="0" r="4"/>
+    <circle cx="192" cy="0" r="4"/>
+    <circle cx="-180" cy="0" r="4"/>
+    <circle cx="90" cy="-155.9" r="4"/>
+    <circle cx="90" cy="155.9" r="4"/>
+  </g>
+
+  <g fill="#222" font-family="sans-serif" font-size="16">
+    <text x="-25" y="34">Earth</text>
+    <text x="158" y="34">Moon</text>
+    <text x="-225" y="29">L3</text>
+    <text x="126" y="-12">L1</text>
+    <text x="197" y="-12">L2</text>
+    <text x="98" y="-164">L4</text>
+    <text x="98" y="179">L5</text>
   </g>
 </svg>
