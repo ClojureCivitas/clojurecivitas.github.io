@@ -234,7 +234,7 @@
    [:button#reset-iss-button.btn.btn-secondary
     {:onClick "stopIss()"}
     "Stop"]
-   [:div#output-iss.ms-3 {:role "status"}]]
+   [:div#output-iss.ms-3.font-monospace {:role "status"}]]
   [:script {:src "utils.cljs" :type "application/x-scittle"}]])
 
 ^:kindly/hide-code
@@ -290,7 +290,7 @@
         position (:position @artemis)
         dist-earth (* 0.001 (- (mag (sub position earth-pos)) earth-radius))
         dist-moon (* 0.001 (- (mag (sub position moon-pos)) moon-radius))]
-    (set! (.-textContent output-artemis) (str \"Distance to Earth: \" (.toFixed dist-earth 3) \" km\"
+    (set! (.-textContent output-artemis) (str \"Distance to Earth: \" (.toFixed dist-earth 3) \" km \"
                                               \"Distance to Moon: \" (.toFixed dist-moon 3) \" km\"))
     (when (visible? position)
       (circle artemis-view position 54.5 \"red\"))
@@ -318,7 +318,7 @@
    [:button#reset-artemis-button.btn.btn-secondary
     {:onClick "stopArtemis()"}
     "Stop"]
-   [:div#output-artemis.ms-3 {:role "status"}]]])
+    [:div#output-artemis.ms-3.font-monospace {:role "status"}]]])
 
 ^:kindly/hide-code
 (kind/scittle
@@ -378,7 +378,7 @@
         position (:position @kordylewski)
         dist-earth (* 0.001 (- (mag (sub position earth-pos)) earth-radius))
         dist-moon (* 0.001 (- (mag (sub position moon-pos)) moon-radius))]
-    (set! (.-textContent output-kordylewski) (str \"Distance to Earth: \" (.toFixed dist-earth 3) \" km\"
+    (set! (.-textContent output-kordylewski) (str \"Distance to Earth: \" (.toFixed dist-earth 3) \" km \"
                                               \"Distance to Moon: \" (.toFixed dist-moon 3) \" km\"))
     (when (visible? position)
       (circle kordylewski-view position 54.5 \"red\"))
@@ -406,7 +406,7 @@
    [:button#reset-kordylewski-button.btn.btn-secondary
     {:onClick "stopKordylewski()"}
     "Stop"]
-   [:div#output-kordylewski.ms-3 {:role "status"}]]])
+    [:div#output-kordylewski.ms-3.font-monospace {:role "status"}]]])
 
 ^:kindly/hide-code
 (kind/scittle
