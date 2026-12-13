@@ -26,10 +26,15 @@
 ;; Three body systems in general don't have a closed solution.
 ;;
 ;; While there is no closed solution, one can simulate n-body problems using numerical integration.
-;; Here we are going to look at the special case where we have two major bodies (Earth and Moon) and a third body with negligible mass.
-;; For simplicity we assume that the orbit of the Moon is circular.
+;; Here we consider the circular restricted three-body problem:
+;; Earth and Moon are treated as point masses moving in circular orbits about their barycentre, while a third body's mass is negligible and does not affect their motion.
+;; We neglect the Sun and other bodies.
+;; Distances are in metres, times in seconds, and masses in kilograms.
 ;;
-;; In the following we are going to implement numerical integration for the motion of the small body in a rotating coordinate system where Earth and Moon are stationary.
+;; We simulate the small body's motion in a coordinate system rotating with the Earth-Moon orbit, so
+;; Earth and Moon remain stationary. In this frame, acceleration includes gravity and the centrifugal
+;; and Coriolis terms. Lagrange points are equilibrium positions in this rotating frame: an object placed
+;; at one with zero velocity relative to the frame has zero net acceleration.
 ;;
 ;; In the Earth-Moon system both Earth and Moon orbit the Earth-Moon barycentre which is below the Earth's surface.
 ;; Here we are defining the average distance, mass, and average radius for the Earth and Moon.
@@ -113,8 +118,10 @@
                (centrifugal-acceleration omega position)
                (coriolis-acceleration omega speed)]))
 
-;; For reasonably accurate numerical integration we use the 4th order Runge-Kutta integration method with small time steps where dy is a function of the state y and the time.
-;; Note that in general *dy* takes both a state and time argument but the time argument is ignored here.
+;; We use the fourth-order Runge-Kutta (RK4) method to integrate the state over each time step.
+;; It evaluates the derivative at the start, twice at the midpoint, and at the end of the step, then combines those four estimates in a weighted average.
+;; Its accuracy depends on the step size.
+;; The dy function receives the state and a time offset within the current step (0, dt/2, or dt); this model is autonomous, so its derivative does not depend explicitly on time and ignores that offset.
 (defn runge-kutta
   "Runge-Kutta integration method"
   [y0 dt dy + *]
