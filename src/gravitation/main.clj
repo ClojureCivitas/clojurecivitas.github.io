@@ -286,7 +286,7 @@
                    :width (.-width kordylewski-canvas)
                    :height (.-height kordylewski-canvas)
                    :center (:position @kordylewski)
-                   :scale (/ (.-width kordylewski-canvas) 4000e+3)})
+                   :scale (/ (.-width kordylewski-canvas) 2000e+3)})
 
 
 (defn update! []
