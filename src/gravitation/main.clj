@@ -3,7 +3,7 @@
   :clay             {:title  "Simulation of Gravitation"
                      :external-requirements []
                      :quarto {:author   [:janwedekind]
-                              :draft    true
+                              :draft    false
                               :description "Simulation of how space objects move inside the Earth-Moon System"
                               :image    "lagrange.svg"
                               :type     :post
@@ -427,3 +427,11 @@
                   (str "Error: " (.-message e)))))))
     (set! (.-playKordylewski js/window) play-kordylewski!)
     (set! (.-stopKordylewski js/window) stop-kordylewski!)))
+
+
+;; I encourage you to try changing one value at a time and press *Play* to see what changes to the trajectories you can achieve.
+;; What happens if you give the ISS a higher initial speed?
+;; Can you achieve a closer lunar encounter?
+;; How does an object near L5 behave if you go in a different direction?
+;;
+;; I hope you will have as much fun with this space sandbox as I did!
