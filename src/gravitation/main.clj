@@ -33,15 +33,15 @@
 ;; In the Earth-Moon system both Earth and Moon orbit the Earth-Moon barycentre which is below the Earth's surface.
 ;; Here we are defining the average distance, mass, and average radius for the Earth and Moon.
 
-(def earth-barycentre 4671e+3)
 (def earth-mass 5.9722e+24)
 (def earth-radius 6371e+3)
 
-(def moon-barycentre 379729e+3)
 (def moon-mass 7.3477e+22)
 (def moon-radius 1737.4e+3)
 
-(def earth-moon (+ earth-barycentre moon-barycentre))
+(def earth-moon 384400e+3)
+(def earth-barycentre (/ (* earth-moon moon-mass) (+ earth-mass moon-mass)))
+(def moon-barycentre (/ (* earth-moon earth-mass) (+ earth-mass moon-mass)))
 
 ;; To determine the gravitation we need the gravitational constant.
 (def gravitational-constant 6.674e-11)
@@ -52,8 +52,10 @@
 ;; We can look at the orbital period in days.
 (/ orbital-period 24 60 60)
 
-;; Note that the Moon’s orbital period is shorter than a lunar cycle because it needs extra time to catch up with Earth’s shadow, which shifts as Earth orbits the Sun.
-;; We use the orbital period to get the angular speed of the Earth-Moon system.
+;; Note that the Moon’s orbital period is shorter than the phase cycle.
+;; This is because the Earth moves around the Sun, so that the Moon has to travel more than one orbit to return to the same alignment with the Sun.
+;;
+;; Next we use the orbital period to get the angular speed of the Earth-Moon system.
 (def omega (vec3 0 0 (/ (* 2 PI) orbital-period)))
 
 ;; The orbital speed of an object of negligible mass orbiting Earth, neglecting the Moon’s influence, is given below as a function of its distance from Earth’s centre.
@@ -200,7 +202,7 @@
 (circle iss-view moon-pos moon-radius \"grey\")
 
 (update!)
-\"ISS is flying\""]
+\"ISS code evaluated\""]
   [:canvas#earth-canvas.mt-2
    {:width 640
     :height 400
@@ -238,7 +240,7 @@
     (set! (.-playIss js/window) play-iss!)
     (set! (.-stopIss js/window) stop-iss!)))
 
-;; Next we try the Artemis II free return trajectory.
+;; Next we try an Artemis II inspired idealized free return trajectory.
 ;; Here we start with a larger speed near the Earth and then fly towards the future position of the Moon.
 ;; After a close encounter with the Moon, the spacecraft ends up on a free return trajectory ending with a splashdown on Earth.
 ^:kindly/hide-code
@@ -277,7 +279,7 @@
 (circle artemis-view moon-pos moon-radius \"grey\")
 
 (update!)
-\"Artemis is flying\""]
+\"Artemis code evaluated\""]
   [:canvas#artemis-canvas.mt-2
    {:width 640
     :height 400
@@ -360,7 +362,7 @@
 (circle kordylewski-view moon-pos moon-radius \"grey\")
 
 (update!)
-\"asteroid is flying\""]
+\"asteroid code evaluated\""]
   [:canvas#kordylewski-canvas.mt-2
    {:width 640
     :height 400

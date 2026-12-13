@@ -19,15 +19,15 @@
    (- (* uz vx) (* ux vz))
    (- (* ux vy) (* uy vx))])
 
-(def earth-barycentre 4671e+3)
 (def earth-mass 5.9722e+24)
 (def earth-radius 6371e+3)
 
-(def moon-barycentre 379729e+3)
 (def moon-mass 7.3477e+22)
 (def moon-radius 1737.4e+3)
 
-(def earth-moon (+ earth-barycentre moon-barycentre))
+(def earth-moon 384400e+3)
+(def earth-barycentre (/ (* earth-moon moon-mass) (+ earth-mass moon-mass)))
+(def moon-barycentre (/ (* earth-moon earth-mass) (+ earth-mass moon-mass)))
 
 (def gravitational-constant 6.674e-11)
 
