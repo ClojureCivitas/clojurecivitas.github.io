@@ -5,7 +5,7 @@
                      :quarto {:author   [:janwedekind]
                               :draft    true
                               :description "Simulation of how space objects move inside the Earth-Moon System"
-                              :image    "gravitation.png"
+                              :image    "gravitation.jpg"
                               :type     :post
                               :date     "2026-12-13"
                               :category :ml
