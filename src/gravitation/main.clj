@@ -28,6 +28,7 @@
 ;; While there is no closed solution, one can simulate n-body problems using numerical integration.
 ;; Here we are going to look at the special case where we have two major bodies (Earth and Moon) and a third body with negligible mass.
 ;; For simplicity we assume that the orbit of the Moon is circular.
+;;
 ;; In the following we are going to implement numerical integration for the motion of the small body in a rotating coordinate system where Earth and Moon are stationary.
 ;;
 ;; In the Earth-Moon system both Earth and Moon orbit the Earth-Moon barycentre which is below the Earth's surface.
@@ -318,7 +319,7 @@
     (set! (.-stopArtemis js/window) stop-artemis!)))
 
 ;; The final simulation is about the motion of an object near a [Lagrange](https://en.wikipedia.org/wiki/Lagrange_point) point.
-;; There are five Lagrange points where L4 and L5 are stable.
+;; There are five Lagrange points where L4 and L5 are stable in this Earth-Moon model.
 ;;
 ;; ![Lagrange points](lagrange.svg)
 ;;
