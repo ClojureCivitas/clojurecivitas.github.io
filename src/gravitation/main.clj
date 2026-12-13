@@ -187,6 +187,7 @@
    {:rows 32
     :style {:width "100%" :font-size "0.8rem"}}
 "(def earth-canvas (js/document.getElementById \"earth-canvas\"))
+(def output-iss (js/document.getElementById \"output-iss\"))
 (def iss-view {:context (.getContext earth-canvas \"2d\")
                :width (.-width earth-canvas)
                :height (.-height earth-canvas)
@@ -200,13 +201,15 @@
                 :speed (sub (vec3 0
                                   (* (cos iss-angle) iss-speed)
                                   (* (sin iss-angle) iss-speed))
-                        (cross omega iss-pos))}))
+                        (cross omega (sub iss-pos earth-pos)))}))
 
 (letfn [(update! []
   (let [dt 10.0
-        position (:position @iss)]
+        position (:position @iss)
+        altitude (- (mag (sub position earth-pos)) earth-radius)]
     (when (visible? position)
       (circle iss-view position 54.5 \"red\"))
+    (set! (.-textContent output-iss) (str \"ISS altitude: \" (.toFixed altitude 0) \" m\"))
     (swap! iss runge-kutta dt (state-change acceleration) state-add state-scale)
     (set! (.-issFrame js/window) (js/requestAnimationFrame update!))))]
 
