@@ -152,6 +152,7 @@
 
 (clear! iss-view)
 (circle iss-view earth-pos earth-radius \"blue\")
+(circle iss-view moon-pos moon-radius \"grey\")
 
 (update!)"]
   [:canvas#earth-canvas.mt-2
@@ -264,3 +265,77 @@
                   (str "Error: " (.-message e)))))))
     (set! (.-playArtemis js/window) play-artemis!)
     (set! (.-stopArtemis js/window) stop-artemis!)))
+
+
+^:kindly/hide-code
+(kind/hiccup
+ [:div
+  [:textarea#code-kordylewski.form-control.font-monospace
+   {:rows 10
+    :style {:width "100%" :font-size "0.8rem"}}
+"(def kordylewski-canvas (js/document.getElementById \"kordylewski-canvas\"))
+
+(def kordylewski-earth earth-moon)
+(def kordylewski-angle (to-radians 60))
+(def kordylewski (atom {:position (vec3 (- (* (cos kordylewski-angle) kordylewski-earth) earth-barycentre)
+                                    (- (* (sin kordylewski-angle) kordylewski-earth))
+                                    0)
+                    :speed (vec3 0.1 0 0)}))
+
+(def kordylewski-view {:context (.getContext kordylewski-canvas \"2d\")
+                   :width (.-width kordylewski-canvas)
+                   :height (.-height kordylewski-canvas)
+                   :center (:position @kordylewski)
+                   :scale (/ (.-width kordylewski-canvas) 4000e+3)})
+
+
+(defn update! []
+  (let [dt 7200.0
+        position (:position @kordylewski)]
+    (when (visible? position)
+      (circle kordylewski-view position 54.5 \"red\"))
+    (when (not (landed? position))
+      (swap! kordylewski runge-kutta dt (state-gradient acceleration) state-add state-scale)
+      (set! (.-kordylewskiFrame js/window) (js/requestAnimationFrame update!)))))
+
+(clear! kordylewski-view)
+(circle kordylewski-view earth-pos earth-radius \"blue\")
+(circle kordylewski-view moon-pos moon-radius \"grey\")
+
+(update!)"]
+  [:canvas#kordylewski-canvas.mt-2
+   {:width 640
+    :height 400
+    :style {:background "black"
+            :width "100%"
+            :height "50%"
+            :border "1px solid #ccc"}}]
+  [:div.mt-2.d-flex.align-items-center
+   [:button#play-button.btn.btn-primary.me-2
+    {:onClick "playKordylewski()"}
+    "Play"]
+   [:button#reset-button.btn.btn-secondary
+    {:onClick "stopKordylewski()"}
+    "Stop"]
+   [:div#output-kordylewski.ms-3 {:role "status"}]]
+  [:script {:src "utils.cljs" :type "application/x-scittle"}]])
+
+^:kindly/hide-code
+(kind/scittle
+ '(do
+    (defn stop-kordylewski! []
+      (when-let [frame (.-kordylewskiFrame js/window)]
+                (js/cancelAnimationFrame frame))
+      (set! (.-textContent (js/document.getElementById "output-kordylewski")) ""))
+    (defn play-kordylewski! []
+      (let [code (.-value (js/document.getElementById "code-kordylewski"))
+            output-elem (js/document.getElementById "output-kordylewski")]
+        (stop-kordylewski!)
+        (try
+          (let [result (js/scittle.core.eval_string code)]
+            (set! (.-textContent output-elem) (str result)))
+          (catch :default e
+            (set! (.-textContent output-elem)
+                  (str "Error: " (.-message e)))))))
+    (set! (.-playKordylewski js/window) play-kordylewski!)
+    (set! (.-stopKordylewski js/window) stop-kordylewski!)))
