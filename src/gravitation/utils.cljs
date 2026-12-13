@@ -89,7 +89,7 @@
   [state scale]
   (into {} (for [[k v] state] [k (mult v scale)])))
 
-(defn state-gradient
+(defn state-change
   "State change from position and speed dependent acceleration"
   [acceleration]
   (fn [{:keys [position speed]} _dt]
