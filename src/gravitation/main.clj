@@ -17,8 +17,6 @@
               [clojure.math :refer (PI sqrt pow)]
               [fastmath.vector :refer (vec3 cross add sub mult mag normalize)]))
 
-;; # Simulation of Gravitation
-;;
 ;; I find simulating physics using computers a fascinating subject.
 ;; One particularly interesting subject is the physics of objects moving in space.
 ;; If your simulation only has two bodies, one can simulate the effects of gravitation using Kepler's laws.
@@ -38,6 +36,8 @@
 ;;
 ;; In the demos, red dots mark sampled positions and accumulate into trails.
 ;; Each example advances a different amount of simulated time per animation frame.
+;;
+;; ## The Earth-Moon system
 ;;
 ;; In the Earth-Moon system both Earth and Moon orbit the Earth-Moon barycentre which is below the Earth's surface.
 ;; Here we are defining the average distance, mass, and average radius for the Earth and Moon.
@@ -72,6 +72,8 @@
 ;; The orbital speed of an object of negligible mass orbiting Earth, neglecting the Moon’s influence, is given below as a function of its distance from Earth’s centre.
 (defn orbital-speed [r] (sqrt (/ (* gravitational-constant earth-mass) r)))
 
+;; ## Gravitational and rotating-frame acceleration
+;;
 ;; Using Newton's law of gravitation one can determine the acceleration of a small object caused by the gravitation of a large body as follows.
 (defn sqr [x] (* x x))
 (defn gravitation
@@ -123,6 +125,8 @@
                (centrifugal-acceleration omega position)
                (coriolis-acceleration omega speed)]))
 
+;; ## Numerical integration
+;;
 ;; We use the fourth-order Runge-Kutta (RK4) method to integrate the state over each time step.
 ;; It evaluates the derivative at the start, twice at the midpoint, and at the end of the step, then combines those four estimates in a weighted average.
 ;; Its accuracy depends on the step size.
@@ -177,6 +181,8 @@
     (or (<= (mag earth-object) earth-radius)
         (<= (mag moon-object) moon-radius))))
 
+;; ## The International Space Station
+;;
 ;; First we start with a simulation of the ISS.
 ;; We assume a circular orbit with height 400km above the surface and an angle of 30° between the orbital plane of the Moon and the ISS.
 ;; If you leave the simulation running for some time you will notice that the orbit rotates slowly because of the rotating reference system.
@@ -259,6 +265,8 @@
     (set! (.-playIss js/window) play-iss!)
     (set! (.-stopIss js/window) stop-iss!)))
 
+;; ## Artemis II-inspired free-return trajectory
+;;
 ;; Next we try an Artemis II-inspired idealized free return trajectory.
 ;; Here we start with a larger speed near the Earth and then fly towards the future position of the Moon.
 ;; After a close encounter with the Moon, the spacecraft ends up on a free return trajectory ending with a splashdown on Earth.
@@ -343,6 +351,8 @@
     (set! (.-playArtemis js/window) play-artemis!)
     (set! (.-stopArtemis js/window) stop-artemis!)))
 
+;; ## Lagrange points
+;;
 ;; The final simulation is about the motion of an object near a [Lagrange](https://en.wikipedia.org/wiki/Lagrange_point) point.
 ;; There are five Lagrange points where L4 and L5 are stable in this Earth-Moon model.
 ;;
